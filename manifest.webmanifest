@@ -1,7 +1,7 @@
 {
   "name": "Market listesi",
   "short_name": "Market",
-  "description": "Reyonlara göre sıralanan, bitince tek dokunuşla sıfırlanan alışveriş listesi",
+  "description": "Reyonlara göre sıralanan alışveriş listesi ve yemek tarifleri",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
