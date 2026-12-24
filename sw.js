@@ -1,6 +1,6 @@
 /* Markette çekmese de hemen açılsın: önce önbellek, yeni sürümü arkadan
    topluca indirir. HER değişiklikte SURUM'u artır, yoksa telefondaki uygulama güncellenmez. */
-const SURUM = 'market-3';
+const SURUM = 'market-4';
 /* yemek fotoğrafları çok yer tuttuğu için baştan inmez, görülen saklanır; sürüm değişince silinmez */
 const FOTO = 'market-foto-1';
 const TEMEL = ['./', 'index.html', 'stil.css', 'sozluk.js', 'cizim.js', 'uygulama.js', 'yemek.js', 'tarifler.js', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png'];
