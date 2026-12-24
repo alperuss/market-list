@@ -84,13 +84,15 @@ const sonParca=()=>{const t=$('yeni').value.replace(/(\d),(\d)/g,'$1.$2'),a=/^([
 const gAd=g=>adi(g);
 function oneri(){
  const v=new Set(liste.map(anahtar)),q=sonParca()[1],p=q&&ayir(q),k=p?duz(p.ad):'';let L=[];
- const G=Object.entries(gecmis).filter(([i])=>!v.has(i)).sort((a,b)=>b[1].n-a[1].n||b[1].son-a[1].son);
+ const G=Object.entries(gecmis).filter(([i])=>k||!v.has(i)).sort((a,b)=>b[1].n-a[1].n||b[1].son-a[1].son);
  if(k){const uy=s=>{s=duz(s);return s.startsWith(k)?2:(' '+s).includes(' '+k)?1:0},E=[];
   for(const [i,g] of G){const n=uy(gAd(g));if(n)E.push([i,gAd(g),n+2])}
-  for(const u of Object.values(URUN)){if(v.has(u.k)||E.some(e=>e[0]==u.k))continue;const a=u[en?'en':'tr'],b=u[en?'tr':'en'],n=uy(a),m=uy(b);if(n||m)E.push([u.k,n?a:b,n||m-.5])}
-  L=E.sort((a,b)=>b[2]-a[2]||a[1].length-b[1].length).slice(0,8).map(e=>e[1]);if(L.length==1&&duz(L[0])==k)L=[]}
- else{L=G.slice(0,14).map(([,g])=>gAd(g));if(L.length<8)for(const h of HAZIR){const u=URUN[h];if(u&&!v.has(h)&&!gecmis[h])L.push(u[en?'en':'tr'])}}
- const o=$('oneri');o.innerHTML=L.map(a=>cip(a)).join('');o.setAttribute('aria-label',k?y('Öneriler','Suggestions'):y('Sık aldıkların','Things you often buy'));if(!k)return;o.scrollLeft=0}
+  for(const u of Object.values(URUN)){if(E.some(e=>e[0]==u.k))continue;const a=u[en?'en':'tr'],b=u[en?'tr':'en'],n=uy(a),m=uy(b);if(n||m)E.push([u.k,n?a:b,n||m-.5])}
+  L=E.sort((a,b)=>b[2]-a[2]||a[1].length-b[1].length).slice(0,8).map(e=>[e[1],v.has(e[0])]);
+  /* yazdığın her zaman öneride görünsün: listedekiler ✓ ile, tanımadıkları yazıldığı gibi */
+  if(!L.length)L=[[buyuk(p.ad),liste.some(x=>duz(adi(x))==k)]]}
+ else{L=G.slice(0,14).map(([,g])=>[gAd(g)]);if(L.length<8)for(const h of HAZIR){const u=URUN[h];if(u&&!v.has(h)&&!gecmis[h])L.push([u[en?'en':'tr']])}}
+ const o=$('oneri');o.innerHTML=L.map(([a,b])=>cip(a,b||null)).join('');o.setAttribute('aria-label',k?y('Öneriler','Suggestions'):y('Sık aldıkların','Things you often buy'));if(!k)return;o.scrollLeft=0}
 
 /* olaylar */
 $('form').onsubmit=e=>{e.preventDefault();const t=$('yeni').value;if(!t.trim()){$('yeni').focus();return}$('yeni').value='';depo.koy('taslak','');ekle(bol(t).map(ayir))};
