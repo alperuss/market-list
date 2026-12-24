@@ -1,0 +1,17 @@
+{
+  "name": "Market listesi",
+  "short_name": "Market",
+  "description": "Reyonlara göre sıralanan, bitince tek dokunuşla sıfırlanan alışveriş listesi",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffd21f",
+  "theme_color": "#ffd21f",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon-maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
