@@ -230,6 +230,7 @@ dialog.boy>.kapat{position:sticky;z-index:3;top:12px;flex:none;align-self:flex-e
 .sec2 input:not(:checked)~:is(span,b){color:var(--mut)}
 .kaynak{overflow-wrap:anywhere}
 .olcu,.kaynak{color:var(--mut);font-size:15px;line-height:1.35;padding-top:8px}
+.nere{color:var(--mut);font-size:16px;line-height:1.45;padding-top:6px}
 .kaynak{padding-top:20px}
 .kaynak a{color:inherit}
 h3+.olcu{padding-top:4px}
